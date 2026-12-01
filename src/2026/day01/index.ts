@@ -23,8 +23,6 @@ export function part1(input: string): number {
     for (let item of sorted.slice(0, 3))
         mostCommonMultiplied *= item[0];
 
-    console.log(mostCommonMultiplied);
-
     return mostCommonMultiplied;
 }
 
