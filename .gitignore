@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.env.*
+
+# Personal puzzle inputs
+src/**/input.txt

@@ -1,0 +1,22 @@
+{
+    "name": "advent-of-code",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "today": "tsx scripts/today.ts run",
+        "test:today": "tsx scripts/today.ts test",
+        "new-day": "tsx scripts/new-day.ts",
+        "start": "tsx",
+        "dev": "tsx watch",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "tsx": "^4.23.15",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.0",
+        "vitest": "^5.1.2"
+    }
+}
