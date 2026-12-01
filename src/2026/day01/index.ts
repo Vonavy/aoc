@@ -1,11 +1,6 @@
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { numbers } from "../../utils/input.js";
+import { readFile, numbers } from "../../utils/input.js";
 
-const dir = dirname(fileURLToPath(import.meta.url));
-
-const input = readFileSync(join(dir, "input.txt"), "utf8").trimEnd();
+const input = readFile("input.txt", import.meta.url);
 
 /**
  * Solves part 1 of the puzzle.

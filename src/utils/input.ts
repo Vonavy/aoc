@@ -1,3 +1,21 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/**
+ * Reads a file relative to the directory of the calling module.
+ *
+ * @param filename - Name or relative path of the file to read.
+ * @param metaUrl - import.meta.url of the calling module.
+ * @returns The file contents as a UTF-8 string.
+ *
+ * @example
+ * const input = readFile("input.txt", import.meta.url);
+ * const example = readFile("example.txt", import.meta.url);
+ */
+export function readFile(filename: string, metaUrl: string): string {
+    return readFileSync(resolve(dirname(fileURLToPath(metaUrl)), filename), "utf8").trimEnd();
+}
 
 /**
  * Splits an input string into individual lines.

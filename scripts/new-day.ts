@@ -44,13 +44,9 @@ createFile("input.txt", "");
 // Puzzle solution
 createFile(
     "index.ts",
-    `import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+    `import { readFile } from "../../utils/input.js";
 
-const dir = dirname(fileURLToPath(import.meta.url));
-
-const input = readFileSync(join(dir, "input.txt"), "utf8").trimEnd();
+const input = readFile("input.txt", import.meta.url);
 
 /**
  * Solves part 1 of the puzzle.
@@ -79,16 +75,12 @@ console.log("Part 2:", part2(input));`
 // Vitest tests
 createFile(
     "index.test.ts",
-    `import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+    `import { describe, expect, it } from "vitest";
 
+import { readFile } from "../../utils/input.js";
 import { part1, part2 } from "./index.js";
 
-const dir = dirname(fileURLToPath(import.meta.url));
-
-const example = readFileSync(join(dir, "example.txt"), "utf8").trimEnd();
+const example = readFile("example.txt", import.meta.url);
 
 describe("Day ${String(day).padStart(2, "0")}", () => {
     it("solves part 1", () => {
