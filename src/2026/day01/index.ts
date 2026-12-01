@@ -20,7 +20,7 @@ export function part1(input: string): number {
 
     let mostCommonMultiplied: number = 1;
 
-    for (let item of sorted.splice(0, 3))
+    for (let item of sorted.slice(0, 3))
         mostCommonMultiplied *= item[0];
 
     console.log(mostCommonMultiplied);
@@ -46,7 +46,7 @@ export function part2(input: string): number {
 
     let leastCommonMultiplied: number = 1;
 
-    for (let item of sorted.splice(0, 3))
+    for (let item of sorted.slice(0, 3))
         leastCommonMultiplied *= item[0];
 
     return leastCommonMultiplied;
